@@ -13,7 +13,7 @@ export default function Navbar() {
           height={36}
           className="size-6 md:size-9 "
         />
-        <h1 className="text-md font-medium tracking-wider">TRENDLAMA.</h1>
+        <h1 className="hidden md:block text-md font-medium tracking-wider">TRENDLAMA.</h1>
       </Link>
       {/* RIGHT */}
       <div>Right</div>
