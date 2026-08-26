@@ -58,11 +58,11 @@ export default function Categories() {
   const searchParms = useSearchParams();
   const selectedCategory = searchParms.get("category");
   const router = useRouter();
-  const pathName = usePathname()
+  const pathName = usePathname();
   const handleChange = (value: string | null) => {
-    const params = new  URLSearchParams(searchParms)
-    params.set("category", value || "all")
-    router.push(`${pathName}?${params.toString()}`, {scroll : false})
+    const params = new URLSearchParams(searchParms);
+    params.set("category", value || "all");
+    router.push(`${pathName}?${params.toString()}`, { scroll: false });
   };
   return (
     <div className="bg-gray-100 flex items-center justify-between overflow-auto gap-x-6 p-1.5 px-4 mb-4 rounded-lg">
@@ -75,7 +75,7 @@ export default function Categories() {
             {" "}
             <div
               className={`${category.slug === selectedCategory ? "bg-white text-gray-500" : ""} transition-all duration-200 whitespace-nowrap flex items-center cursor-pointer gap-1 px-4 py-1 font-medium rounded-md text-gray-800`}
-              onClick={()=> handleChange(category.slug)}
+              onClick={() => handleChange(category.slug)}
             >
               {category.icon} {category.name}
             </div>
