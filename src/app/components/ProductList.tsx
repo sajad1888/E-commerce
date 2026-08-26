@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProductsType } from "../types";
 import Categories from "./Categories";
 import ProductCard from "./ProductCard";
@@ -114,7 +115,7 @@ const products: ProductsType = [
   },
 ];
 
-export default function ProductList() {
+export default function ProductList({category}:{category:string}) {
   return (
     <div className="w-full">
       <Categories/>
@@ -123,6 +124,7 @@ export default function ProductList() {
           return <ProductCard key={product.id} product={product} />;
         })}
       </div>
+      <Link href={category ? `/products/?category=${category}`: "/products"} className="flex justify-end mt-4 mr-1 underline text-sm text-gray-500">View all products</Link>
     </div>
   );
 }
