@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { CartItemsType } from "../types";
+import { ArrowRight } from "lucide-react";
 const steps = [
   { id: 1, title: "Shopping Cart" },
   { id: 2, title: "Shipping Address" },
@@ -24,7 +25,7 @@ const cartItems: CartItemsType = [
       purple: "/products/1p.png",
       green: "/products/1gr.png",
     },
-    quantity: 1,
+    quantity: 2,
     selectedSize: "m",
     selectedColor: "gray",
   },
@@ -58,7 +59,7 @@ const cartItems: CartItemsType = [
       blue: "/products/3b.png",
       black: "/products/3bl.png",
     },
-    quantity: 1,
+    quantity: 3,
     selectedSize: "s",
     selectedColor: "blue",
   },
@@ -92,11 +93,50 @@ export default function CartPage() {
         })}
       </div>
       {/* ItEMS & DETAILS */}
-      <div>
+      <div className="w-full flex flex-col items-center lg:flex-row gap-4 lg:gap-8 mt-4 lg:mt-8">
         {/* ITEMS */}
-        <div></div>
+        <div className="flex-7/12 border">cart items</div>
         {/* DETAILS */}
-        <div></div>
+        <div className="flex-5/12 shadow-lg border border-gray-100 rounded-lg p-6 w-full">
+          <h2 className="font-medium mb-2">Cart Details</h2>
+          <div className="border-b border-b-gray-400 py-4 flex flex-col gap-2 *:flex *:items-center *:justify-between">
+            <div>
+              <h3 className="text-gray-500">Subtotal</h3>
+              <p className="font-medium">
+                $
+                {cartItems
+                  .reduce((ass, item) => ass + item.price * item.quantity, 0)
+                  .toFixed(2)}
+              </p>
+            </div>
+            <div>
+              <h3 className="text-gray-500">Discount(10%)</h3>
+              <p className="font-medium text-red-500">-$10</p>
+            </div>
+            <div>
+              <h3 className="text-gray-500">Shipping Fee</h3>
+              <p className="font-medium">$10</p>
+            </div>
+          </div>
+          <div className="flex items-center justify-between mt-4">
+            <h3 className="font-medium ">Total</h3>
+            <p className="font-medium">
+              $
+              {cartItems
+                .reduce((ass, item) => ass + item.price * item.quantity, 0)
+                .toFixed(2)}
+            </p>
+          </div>
+          {activeStep === 1 && (
+            <button
+              onClick={() => router.push("/cart?step=2", { scroll: false })}
+              className="w-full bg-gray-900 text-white mt-4 py-1.5 rounded-lg flex items-center gap-1.5 justify-center cursor-pointer"
+            >
+              Countinue
+              <ArrowRight className="size-4" />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
