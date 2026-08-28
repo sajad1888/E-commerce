@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Logo from "../../../public/logo.png";
 import Search from "./Search";
-import { Bell, Home, ShoppingCart } from "lucide-react";
+import { Bell, Home } from "lucide-react";
+import ShoppingCart from "./ShoppingCart"
 export default function Navbar() {
   return (
     <nav className="border-b border-gray-200 pb-4 flex justify-between items-center">
@@ -26,7 +27,7 @@ export default function Navbar() {
           <Home className="size-4" />
         </Link>
         <Bell className="size-4" />
-        <ShoppingCart className="size-4" />
+        <ShoppingCart/>
         <Link href="/login">Sign in</Link>
       </div>
     </nav>
