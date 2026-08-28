@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ProductsType } from "../types";
 import Categories from "./Categories";
 import ProductCard from "./ProductCard";
+import Filter from "./Filter";
 
 // TEMORARY
 const products: ProductsType = [
@@ -115,10 +116,11 @@ const products: ProductsType = [
   },
 ];
 
-export default function ProductList({category}:{category:string}) {
+export default function ProductList({category, params}:{category:string, params: "homepage" | "product"}) {
   return (
     <div className="w-full">
       <Categories/>
+      {params === "product" && <Filter/>}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
         {products.map((product) => {
           return <ProductCard key={product.id} product={product} />;

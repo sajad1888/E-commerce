@@ -65,7 +65,7 @@ export default function Categories() {
     router.push(`${pathName}?${params.toString()}`, { scroll: false });
   };
   return (
-    <div className="bg-gray-100 flex items-center justify-between overflow-auto gap-x-6 p-1.5 px-4 mb-4 rounded-lg">
+    <div className="bg-gray-100 flex items-center justify-between overflow-auto gap-x-6 p-1.5 px-4 my-4 rounded-lg">
       {categories.map((category) => {
         return (
           <div
