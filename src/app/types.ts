@@ -20,7 +20,7 @@ export type CartItemType = ProductType & {
 
 export type CartItemsType = CartItemType[];
 
-export const ShippingFormSchema = {
+export const ShippingFormSchema = z.object({
   name: z
     .string()
     .min(1, "Name is required")
@@ -38,6 +38,6 @@ export const ShippingFormSchema = {
     .regex(/^\d+$/, "Phone number must contain only numbers!"),
   address: z.string().min(1, "Address is required"),
   city: z.string().min(1, "city is required"),
-};
+});
 
-export type shippingFormInputs = z.infer<typeof ShippingFormSchema>
+export type shippingFormInputs = z.infer<typeof ShippingFormSchema>;
