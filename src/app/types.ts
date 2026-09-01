@@ -41,3 +41,19 @@ export const ShippingFormSchema = z.object({
 });
 
 export type shippingFormInputs = z.infer<typeof ShippingFormSchema>;
+
+export const PaymentFormSchema = z.object({
+  cartHolder: z
+    .string()
+    .min(1, "Cart holder is required"),
+  cartNumber: z
+    .string()
+    .min(16, "Cart number is required")
+    .max(16, "Cart number is required"),
+  expirationDate: z
+    .string()
+    .regex(/^(0[1-9]|1[0-2])\d{2}$/, "Expiration dat must be in MM/YY format"),
+  cvv: z.string().min(3, "CVV is required").max(3, "CVV is required")
+});
+
+export type PaymentFormInputs = z.infer<typeof PaymentFormSchema>;
