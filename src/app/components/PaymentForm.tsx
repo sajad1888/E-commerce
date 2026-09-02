@@ -22,7 +22,7 @@ export default function PaymentForm() {
     resolver: zodResolver(PaymentFormSchema),
   });
   const router = useRouter();
-  const handlePaymentForm: SubmitHandler<PaymentFormInputs> = (data) => {
+  const handlePaymentForm: SubmitHandler<PaymentFormInputs> = () => {
     setIsCheckout(!isCheckout);
     setTimeout(() => {
       clearCart();
