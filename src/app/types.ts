@@ -43,9 +43,7 @@ export const ShippingFormSchema = z.object({
 export type shippingFormInputs = z.infer<typeof ShippingFormSchema>;
 
 export const PaymentFormSchema = z.object({
-  cartHolder: z
-    .string()
-    .min(1, "Cart holder is required"),
+  cartHolder: z.string().min(1, "Cart holder is required"),
   cartNumber: z
     .string()
     .min(16, "Cart number is required")
@@ -53,7 +51,18 @@ export const PaymentFormSchema = z.object({
   expirationDate: z
     .string()
     .regex(/^(0[1-9]|1[0-2])\d{2}$/, "Expiration dat must be in MM/YY format"),
-  cvv: z.string().min(3, "CVV is required").max(3, "CVV is required")
+  cvv: z.string().min(3, "CVV is required").max(3, "CVV is required"),
 });
 
 export type PaymentFormInputs = z.infer<typeof PaymentFormSchema>;
+
+export type CartStoreStateType = {
+  cart: CartItemsType;
+  hasHydrated: boolean;
+};
+
+export type CartStoreActionType = {
+  addToCart: (product: CartItemType) => void;
+  deleteFromCart: (product: CartItemType) => void;
+  clearCart: () => void;
+};

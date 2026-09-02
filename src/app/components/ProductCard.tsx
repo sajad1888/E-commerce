@@ -5,8 +5,11 @@ import { ProductType } from "../types";
 import Link from "next/link";
 import { ShoppingCartIcon } from "lucide-react";
 import { useState } from "react";
+import useCartStore from "../store/cartStore";
+import { toast } from "react-toastify";
 
 export default function ProductCard({ product }: { product: ProductType }) {
+  const { addToCart } = useCartStore();
   const [productType, setProductType] = useState({
     color: product.colors[0],
     size: product.sizes[0],
@@ -22,6 +25,15 @@ export default function ProductCard({ product }: { product: ProductType }) {
       ...prev,
       [type]: value,
     }));
+  };
+  const handleAddToCart = () => {
+    addToCart({
+      ...product,
+      quantity: 1,
+      selectedSize: productType.size,
+      selectedColor: productType.color,
+    });
+    toast.success("Product added to card")
   };
   return (
     <article className="space-y-4 shadow-lg shadow-gray-300 rounded-t-2xl rounded-b-lg overflow-hidden">
@@ -86,7 +98,10 @@ export default function ProductCard({ product }: { product: ProductType }) {
         <h3 className="tracking-wide font-medium">
           ${product.price.toFixed(2)}
         </h3>
-        <button className="flex items-center gap-1.5 outline-0 border border-gray-300 px-2 py-1 rounded-lg shadow-md shadow-gray-200 text-gray-600 hover:bg-gray-800 hover:text-white transition-all duration-300 ease-in-out">
+        <button
+          onClick={handleAddToCart}
+          className="flex items-center gap-1.5 outline-0 border border-gray-300 px-2 py-1 rounded-lg shadow-md shadow-gray-200 text-gray-600 hover:bg-gray-800 hover:text-white transition-all duration-300 ease-in-out"
+        >
           <ShoppingCartIcon className="size-4" /> Add to Card
         </button>
       </div>
