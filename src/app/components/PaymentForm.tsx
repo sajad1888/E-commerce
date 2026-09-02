@@ -6,13 +6,11 @@ import Klarna from "../../../public/klarna.png";
 import Stripe from "../../../public/stripe.png";
 import Cards from "../../../public/cards.png";
 import Image from "next/image";
-import { useState } from "react";
 import { useRouter } from "next/navigation";
-import CheckoutModal from "./CheckoutModal";
 import useCartStore from "../store/cartStore";
+import { toast } from "react-toastify";
 
 export default function PaymentForm() {
-  const [isCheckout, setIsCheckout] = useState(false);
   const { clearCart } = useCartStore();
   const {
     register,
@@ -23,15 +21,14 @@ export default function PaymentForm() {
   });
   const router = useRouter();
   const handlePaymentForm: SubmitHandler<PaymentFormInputs> = () => {
-    setIsCheckout(!isCheckout);
+    toast.success("Your Checkout successfully")
     setTimeout(() => {
       clearCart();
       router.push("/cart?step=1");
-    }, 2000);
+    }, 3000);
   };
   return (
     <div>
-      {isCheckout && <CheckoutModal />}
       <form onSubmit={handleSubmit(handlePaymentForm)}>
         <h2 className="font-medium mb-4">Payment Method</h2>
         <div className="flex flex-col gap-1 mb-6">
