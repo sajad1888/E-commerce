@@ -9,9 +9,11 @@ import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import CheckoutModal from "./CheckoutModal";
+import useCartStore from "../store/cartStore";
 
 export default function PaymentForm() {
   const [isCheckout, setIsCheckout] = useState(false);
+  const { clearCart } = useCartStore();
   const {
     register,
     handleSubmit,
@@ -21,15 +23,15 @@ export default function PaymentForm() {
   });
   const router = useRouter();
   const handlePaymentForm: SubmitHandler<PaymentFormInputs> = (data) => {
-    console.log(data);
     setIsCheckout(!isCheckout);
     setTimeout(() => {
+      clearCart();
       router.push("/cart?step=1");
     }, 2000);
   };
   return (
     <div>
-      {isCheckout && <CheckoutModal/>}
+      {isCheckout && <CheckoutModal />}
       <form onSubmit={handleSubmit(handlePaymentForm)}>
         <h2 className="font-medium mb-4">Payment Method</h2>
         <div className="flex flex-col gap-1 mb-6">
