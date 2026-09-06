@@ -1,24 +1,16 @@
-import { MinusIcon, PlusIcon, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import Klarna from "../../../../public/klarna.png";
 import Stripe from "../../../../public/stripe.png";
 import Cards from "../../../../public/cards.png";
 import ProductInteraction from "@/app/components/ProductInteraction";
-import { ProductType } from "@/app/types";
+import { products } from "@/app/data/data";
 
-export default async function ProductPage({params, searchParams}:{params:Promise<{id:string}> ;searchParams:Promise<{color:string, size:string}>}) {
-  const productData:ProductType = {
-    id: 7,
-    name: "Nike Ultraboost Pulse ",
-    shortDescription:
-      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
-    description:
-      "Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit. Lorem ipsum dolor sit amet consect adipisicing elit lorem ipsum dolor sit.",
-    price: 69.9,
-    sizes: ["40", "42", "43"],
-    colors: ["gray", "pink"],
-    images: { gray: "/products/7g.png", pink: "/products/7p.png" },
-  };
+export default async function ProductPage({params, searchParams}:{params:Promise<{productId:string}> ;searchParams:Promise<{color:string, size:string}>}) {
+  const {productId} =await params
+  const p = products.filter((pro)=>{
+    return (pro.id === Number(productId))
+  })
+  const productData = p[0]
   const {size, color} = await searchParams
   const selectedSize = (size || productData.sizes[0] as string)
   const selectedColor = (color || productData.colors[0] as string)

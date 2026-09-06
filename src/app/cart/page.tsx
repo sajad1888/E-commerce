@@ -74,7 +74,8 @@ export default function CartPage() {
                         src={cartItem.images[cartItem.selectedColor]}
                         alt="cart-item-image"
                         fill
-                        className="object-contain"
+                        className="object-contain cursor-pointer"
+                        onClick={()=>{router.push(`/products/${cartItem.id}`)}}
                       />
                     </div>
                     <div className="flex-1 max-sm:w-3/10">
