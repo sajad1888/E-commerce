@@ -86,7 +86,7 @@ export default function ProductCard({ product }: { product: ProductType }) {
                 value={color}
                 className={`cursor-pointer appearance-none size-5 rounded-full border border-gray-300 focus:ring-offset-[1.5px] mt-1.5  mx-1 focus:ring-[1.5px] focus:ring-gray-700 ${productType.color === color ? "ring-[1.5px] ring-offset-[1.5px] ring-gray-700" : ""}`}
                 style={{ backgroundColor: color }}
-                onClick={(e) =>
+                onChange={(e) =>
                   handleProductType({ type: "color", value: e.target.value })
                 }
               />
